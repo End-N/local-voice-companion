@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*_env/
+
+# Secrets and local settings
+.env
+config/persona.json
+config_app.json
+tts_servers/xtts/reader_config.json
+
+# Personal data generated at runtime
+chats/
+memory/
+temp_audio/
+*.wav
+
+# Models and binaries (download them separately, see README)
+*.pth
+*.pth.tar
+*.gguf
+*.onnx
+*.safetensors
+*.exe
+*.zip
+
+# Editors / tools
+.vscode/
+.idea/
+.claude/
+
+# Third-party VITS code checkout (see tts_servers/vits/README.md)
+tts_servers/vits/vits-src/
+.pytest_cache/

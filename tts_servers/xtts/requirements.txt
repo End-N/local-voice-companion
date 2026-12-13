@@ -1,0 +1,17 @@
+# XTTS v2 server (tts_servers/xtts/server.py) and the selection reader (reader.py).
+# Install PyTorch with CUDA first, following https://pytorch.org/get-started/locally/
+coqui-tts
+torch
+torchaudio
+fastapi
+uvicorn
+pydantic
+scipy
+soundfile
+numpy
+python-dotenv
+# reader.py only
+keyboard
+pyperclip
+requests
+sounddevice

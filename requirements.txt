@@ -1,0 +1,9 @@
+# Desktop app (python app.py). Windows 10/11, Python 3.10+.
+customtkinter>=5.2
+openai>=1.30
+openai-whisper
+sentence-transformers>=2.7
+numpy
+requests
+sounddevice
+python-dotenv
