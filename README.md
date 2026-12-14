@@ -178,3 +178,13 @@ models you download (XTTS v2 is distributed under the Coqui Public Model License
 
 - [ ] Linux / macOS support (replace `winsound` and the Win32 reader)
 - [ ] Packaged installer
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE).
+
+This license covers only this project's own code. The models and tools it works with
+are not part of this repository and keep their own licenses: the LLM backend you
+connect to (for example koboldcpp, or any server reachable at the configured host and
+port), the language model weights, the speech-recognition models, and the TTS models
+(XTTS v2, VITS). Check each one's license before using or redistributing it.
