@@ -126,7 +126,10 @@ little RAM. XTTS v2 also works on the CPU, but the first audio of each sentence 
 noticeably longer.
 
 The app was developed on an **RTX 2080 Ti (11 GB) with an i5-9600K and 16 GB of RAM**,
-and ran smoothly on that setup.
+and ran smoothly on that setup **with an LLM that fit entirely in the GPU's VRAM**
+(alongside XTTS v2). If the model doesn't fit and part of it is offloaded to system
+RAM, 16 GB can run short quickly and responses get much slower; in that case use a
+smaller model or quantization, or more RAM.
 
 ## Setup
 
