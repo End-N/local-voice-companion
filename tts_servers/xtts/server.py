@@ -73,13 +73,13 @@ DEFAULT_VOICE = os.getenv("XTTS_DEFAULT_VOICE", "default")
 # (XTTS_FORCE_CPU=1 in .env).
 FORCE_CPU = os.getenv("XTTS_FORCE_CPU", "0") == "1"
 
-if FORCE_CPU:
-    device = "cpu"
+device = "cpu" if FORCE_CPU or not torch.cuda.is_available() else "cuda"
+
+if device == "cpu":
     # On the CPU inference is pure multithreaded compute: use every core.
     torch.set_num_threads(os.cpu_count() or 4)
     print("\n[🚀] Starting XTTS v2... Loading the model on the CPU...")
 else:
-    device = "cuda" if torch.cuda.is_available() else "cpu"
     print("\n[🚀] Starting XTTS v2... Loading the model on the GPU...")
 
 tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to(device)

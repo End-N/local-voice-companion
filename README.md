@@ -104,9 +104,29 @@ tests cover.
 - Windows 10/11 (audio playback fallback uses `winsound`; the reader uses Win32 APIs)
 - Python 3.10+
 - [FFmpeg](https://ffmpeg.org/) on PATH (needed by Whisper)
-- An NVIDIA GPU is recommended for the LLM and XTTS (developed on an RTX 2080 Ti, 11 GB)
+- An NVIDIA GPU is recommended for the LLM and XTTS (see [Hardware](#hardware))
 - A local LLM served through an OpenAI-compatible API, e.g.
   [koboldcpp](https://github.com/LostRuins/koboldcpp) or [LM Studio](https://lmstudio.ai/)
+
+### Hardware
+
+Only the LLM and XTTS v2 use the GPU. Everything else runs on the CPU on purpose, so
+the VRAM stays free for the two heavy models:
+
+| Component | Runs on | How to change it |
+|---|---|---|
+| LLM | Wherever your backend loads it | Your backend's settings (GPU layers, etc.) |
+| XTTS v2 (Spanish / English voice) | GPU (CUDA) if available, otherwise CPU | `XTTS_FORCE_CPU=1` in `.env` forces the CPU |
+| Whisper (speech-to-text) | CPU | Fixed in `companion/gui.py` |
+| Memory embeddings (MiniLM) | CPU | Fixed in `companion/gui.py` |
+| VITS (Japanese voice) | CPU | `VITS_DEVICE=cuda` in `.env` |
+
+Whisper, the embeddings model and VITS are light and run comfortably on the CPU with
+little RAM. XTTS v2 also works on the CPU, but the first audio of each sentence takes
+noticeably longer.
+
+The app was developed on an **RTX 2080 Ti (11 GB) with an i5-9600K and 16 GB of RAM**,
+and ran smoothly on that setup.
 
 ## Setup
 
